@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Entrega de ejercicios de introduccion</title>
+
+<style>
+    body {
+        font-family: "Times New Roman", serif;
+        margin: 40px;
+        background-color: white;
+    }
+
+    h1 {
+        font-size: 30px;
+        font-weight: bold;
+    }
+
+    h3 {
+        margin-top: 25px;
+    }
+
+    .codigo {
+        background-color: #f7e7a9;
+        padding: 15px;
+        border-radius: 3px;
+        margin-bottom: 20px;
+        font-family: monospace;
+        white-space: pre-wrap;
+    }
+
+    .imagenes {
+        margin-bottom: 30px;
+    }
+
+    .imagen-box {
+        display: inline-block;
+        text-align: center;
+        margin-right: 20px;
+    }
+
+    .imagen-box img {
+        width: 150px;
+        border-radius: 5px;
+        display: block;
+        cursor: pointer;
+    }
+
+    .imagen-box p {
+        margin-top: 5px;
+        font-weight: bold;
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.85);
+    }
+
+    .modal img {
+        display: block;
+        margin: 2% auto;
+        max-width: 90%;
+        max-height: 90%;
+    }
+
+    .cerrar {
+        position: absolute;
+        top: 15px;
+        right: 30px;
+        color: white;
+        font-size: 40px;
+        cursor: pointer;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>Entrega de ejercicios Introducción a la Programación</h1>
+<h3>Entregado por Alumno: JORGE jazzir URROZ perez</h3>
+
+<h3>Imágenes</h3>
+<div class="imagenes">
+
+    <div class="imagen-box">
+        <img src="WhatsApp Image 2026-05-31 at 3.43.24 PM.jpeg" onclick="abrirImagen(this.src)">
+        <p>Tarea 1</p>
+    </div>
+
+    <div class="imagen-box">
+        <img src="WhatsApp Image 2026-05-31 at 3.43.24 PM (1).jpeg" onclick="abrirImagen(this.src)">
+        <p>Tarea 1</p>
+    </div>
+
+    <div class="imagen-box">
+        <img src="WhatsApp Image 2026-05-31 at 3.43.24 PM (2).jpeg" onclick="abrirImagen(this.src)">
+        <p>Tarea 1</p>
+    </div>
+
+</div>
+
+<h3>Respuesta-1</h3>
+<div class="codigo">
+config_servidor = ("192.168.10.5", 8080, True)
+print("el indice del puerto es",config_servidor[1])
+</div>
+
+<h3>Respuesta-2</h3>
+<div class="codigo">
+timestre=("enero","febrero","marzo")
+print("el ultimo mes del trimestre es",timestre[-1])
+</div>
+
+<h3>Respuesta-3</h3>
+<div class="codigo">
+usuario=("id_402", "Diriamba", "Profesor")
+id, ciudad, rol = usuario
+print("ID:", id)
+print("Ciudad:", ciudad)
+print("Rol:", rol)
+</div>
+
+<h3>Respuesta-4</h3>
+<div class="codigo">
+temperatura=(22, 25, 22, 26, 22, 23, 24)
+print("la temperatura de 22 grados se re`pite",temperatura.count(22),"veces")
+</div>
+
+<h3>Respuesta-5</h3>
+<div class="codigo">
+colores = ("Rojo", "Verde")
+lista = list(colores)
+lista[0] = "Azul"
+colores = tuple(lista)
+print(colores)
+</div>
+
+<h3>Respuesta-6</h3>
+<div class="codigo">
+codigos=["A1", "B2", "A1", "C3", "B2"]
+codigos2=set(codigos)
+print(codigos2)
+</div>
+
+<h3>Respuesta-7</h3>
+<div class="codigo">
+lab=set()
+lab.add("maria")
+lab.add("carlos")
+lab.discard("pedro")
+print(lab)
+</div>
+
+<h3>Respuesta-8</h3>
+<div class="codigo">
+parcial = {"Luis", "María", "Juan"}
+proyecto = {"María", "Pedro", "Juan"}
+print("quienes aprobaron anbas",parcial.intersection(proyecto))
+</div>
+
+<h3>Respuesta-9</h3>
+<div class="codigo">
+grupoa={"Python", "Java"}
+grupob={"Python", "C++"}
+print("la union es ",grupoa.union(grupob))
+</div>
+
+<h3>Respuesta-10</h3>
+<div class="codigo">
+matriculados = {"Ana", "Hugo", "Lucas", "Sara"}
+asistentes = {"Ana", "Lucas"}
+print("la diferencia es", matriculados.difference(asistentes))
+</div>
+
+<div id="modalImagen" class="modal">
+    <span class="cerrar" onclick="cerrarImagen()">&times;</span>
+    <img id="imagenGrande">
+</div>
+
+<script>
+function abrirImagen(src){
+    document.getElementById("modalImagen").style.display = "block";
+    document.getElementById("imagenGrande").src = src;
+}
+
+function cerrarImagen(){
+    document.getElementById("modalImagen").style.display = "none";
+}
+
+document.getElementById("modalImagen").onclick = function(e){
+    if(e.target === this){
+        cerrarImagen();
+    }
+}
+</script>
+
+</body>
+</html>
